@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetClones — Tu mascota, hecha peluche</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FDF6EE;
+      --warm-white: #FFFAF5;
+      --caramel: #C8813A;
+      --caramel-light: #E8A96A;
+      --brown: #6B3F1E;
+      --sand: #E8D5BC;
+      --blush: #F2C4A8;
+      --sage: #8BAF8C;
+      --text: #2C1A0E;
+      --text-muted: #8C6E5A;
+      --radius: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(253, 246, 238, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,129,58,0.15);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--brown);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .logo span { color: var(--caramel); }
+    .logo-paw { font-size: 1.3rem; }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--caramel); }
+
+    .nav-cta {
+      background: var(--caramel);
+      color: #fff; border: none; border-radius: 50px;
+      padding: .6rem 1.4rem; font-size: .9rem; font-weight: 500;
+      cursor: pointer; transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--brown); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 5% 60px;
+      gap: 4rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,169,106,0.18) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--blush); color: var(--brown);
+      border-radius: 50px; padding: .35rem 1rem;
+      font-size: .8rem; font-weight: 500; margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1.15;
+      color: var(--brown);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em { color: var(--caramel); font-style: italic; }
+
+    .hero p {
+      font-size: 1.05rem; line-height: 1.75;
+      color: var(--text-muted); max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--caramel); color: #fff;
+      border: none; border-radius: 50px;
+      padding: .85rem 2rem; font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: all .2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--brown); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(107,63,30,.25); }
+
+    .btn-secondary {
+      background: transparent; color: var(--brown);
+      border: 2px solid var(--sand); border-radius: 50px;
+      padding: .85rem 2rem; font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: all .2s; text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--caramel); color: var(--caramel); }
+
+    .hero-trust {
+      margin-top: 2.5rem;
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .stars { color: #F5C542; font-size: 1.1rem; letter-spacing: 2px; }
+    .trust-text { font-size: .85rem; color: var(--text-muted); }
+    .trust-text strong { color: var(--text); }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative; display: flex;
+      justify-content: center; align-items: center;
+    }
+
+    .hero-card {
+      background: var(--warm-white);
+      border-radius: 32px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 24px 64px rgba(107,63,30,.12);
+      text-align: center;
+      position: relative; z-index: 1;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .plush-emoji { font-size: 8rem; line-height: 1; display: block; margin-bottom: 1rem; }
+
+    .hero-card-tag {
+      background: var(--sage); color: #fff;
+      border-radius: 50px; padding: .3rem .9rem;
+      font-size: .75rem; font-weight: 500;
+      display: inline-block; margin-bottom: .8rem;
+    }
+
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--brown); margin-bottom: .3rem;
+    }
+    .hero-card p { font-size: .85rem; color: var(--text-muted); }
+
+    .float-badge {
+      position: absolute;
+      background: #fff;
+      border-radius: 16px;
+      padding: .7rem 1rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      font-size: .8rem; font-weight: 500;
+      display: flex; align-items: center; gap: .5rem;
+      white-space: nowrap;
+    }
+    .badge-1 { top: 10%; left: -40px; animation: float 4s ease-in-out infinite .5s; }
+    .badge-2 { bottom: 15%; right: -30px; animation: float 4.5s ease-in-out infinite 1s; }
+
+    /* ── HOW IT WORKS ── */
+    .section { padding: 100px 5%; }
+    .section-label {
+      text-align: center;
+      font-size: .8rem; text-transform: uppercase; letter-spacing: 3px;
+      color: var(--caramel); font-weight: 500; margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      text-align: center; color: var(--brown);
+      margin-bottom: 1rem; line-height: 1.3;
+    }
+    .section-sub {
+      text-align: center; color: var(--text-muted);
+      max-width: 520px; margin: 0 auto 4rem;
+      line-height: 1.7; font-size: 1rem;
+    }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+    .step-card {
+      background: var(--warm-white);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(200,129,58,0.1);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .step-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(107,63,30,.1); }
+
+    .step-num {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--caramel), var(--caramel-light));
+      color: #fff; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      margin: 0 auto 1.2rem;
+    }
+
+    .step-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .step-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--brown); margin-bottom: .6rem; }
+    .step-card p { font-size: .9rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── PRODUCTS ── */
+    .products-bg { background: var(--warm-white); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .product-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+      border: 1px solid rgba(200,129,58,0.08);
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(107,63,30,.12); }
+
+    .product-img {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+
+    .product-img-1 { background: linear-gradient(135deg, #fde8d0, #f5c4a0); }
+    .product-img-2 { background: linear-gradient(135deg, #d0e8fd, #a0c4f5); }
+    .product-img-3 { background: linear-gradient(135deg, #d0fde8, #a0f5c4); }
+    .product-img-4 { background: linear-gradient(135deg, #fde8f5, #f5a0d4); }
+
+    .product-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--caramel); color: #fff;
+      border-radius: 50px; padding: .2rem .7rem; font-size: .7rem; font-weight: 600;
+    }
+
+    .product-info { padding: 1.4rem; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--brown); margin-bottom: .3rem; }
+    .product-desc { font-size: .85rem; color: var(--text-muted); margin-bottom: .9rem; line-height: 1.5; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-size: 1.1rem; font-weight: 600; color: var(--caramel); }
+    .product-btn {
+      background: var(--brown); color: #fff;
+      border: none; border-radius: 50px;
+      padding: .45rem 1rem; font-size: .8rem; font-weight: 500;
+      cursor: pointer; transition: background .2s;
+    }
+    .product-btn:hover { background: var(--caramel); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    .testi-card {
+      background: var(--warm-white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid rgba(200,129,58,0.1);
+    }
+
+    .testi-stars { color: #F5C542; font-size: 1rem; margin-bottom: 1rem; }
+    .testi-text { font-size: .95rem; color: var(--text); line-height: 1.7; margin-bottom: 1.4rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: .8rem; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; background: var(--sand);
+    }
+    .testi-name { font-weight: 500; font-size: .9rem; color: var(--brown); }
+    .testi-sub { font-size: .8rem; color: var(--text-muted); }
+
+    /* ── GALLERY / PETS ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      cursor: pointer;
+      transition: transform .25s;
+    }
+    .gallery-item:hover { transform: scale(1.04); }
+    .gi-1 { background: linear-gradient(135deg, #fde8d0, #f5c4a0); grid-row: span 2; font-size: 7rem; }
+    .gi-2 { background: linear-gradient(135deg, #d0e8fd, #a0c4f5); }
+    .gi-3 { background: linear-gradient(135deg, #d0fde8, #a0f5c4); }
+    .gi-4 { background: linear-gradient(135deg, #fde8f5, #f5a0d4); }
+    .gi-5 { background: linear-gradient(135deg, #fdf0d0, #f5dca0); }
+    .gi-6 { background: linear-gradient(135deg, #e8d0fd, #c4a0f5); grid-column: span 2; }
+
+    /* ── BANNER ── */
+    .banner {
+      background: linear-gradient(135deg, var(--brown) 0%, #3E1A05 100%);
+      border-radius: 32px;
+      margin: 0 5%;
+      padding: 5rem 4rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .banner::before {
+      content: '🐾';
+      position: absolute; font-size: 10rem; opacity: .06;
+      top: -20px; left: -20px; transform: rotate(-15deg);
+    }
+    .banner::after {
+      content: '🐾';
+      position: absolute; font-size: 10rem; opacity: .06;
+      bottom: -20px; right: -20px; transform: rotate(15deg);
+    }
+
+    .banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: #fff; margin-bottom: 1rem;
+    }
+    .banner p { color: rgba(255,255,255,.7); max-width: 480px; margin: 0 auto 2rem; line-height: 1.7; }
+    .banner .btn-primary { background: var(--caramel-light); }
+    .banner .btn-primary:hover { background: var(--caramel); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 4rem 5% 2rem;
+      border-top: 1px solid var(--sand);
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand p { color: var(--text-muted); font-size: .9rem; line-height: 1.7; margin-top: 1rem; max-width: 260px; }
+    .footer-col h4 { font-weight: 600; color: var(--brown); margin-bottom: 1rem; font-size: .9rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: .6rem; }
+    .footer-col a { color: var(--text-muted); text-decoration: none; font-size: .88rem; transition: color .2s; }
+    .footer-col a:hover { color: var(--caramel); }
+    .footer-bottom {
+      padding-top: 1.5rem; border-top: 1px solid var(--sand);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .82rem; color: var(--text-muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin: 0 auto 2rem; }
+      .hero-trust { justify-content: center; }
+      .hero-btns { justify-content: center; }
+      .hero-visual { display: none; }
+      .steps { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gi-1 { grid-row: span 1; }
+      .gi-6 { grid-column: span 1; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .banner { margin: 0 3%; padding: 3rem 2rem; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="logo-paw">🐾</span> Pet<span>Clones</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#como-funciona">Cómo funciona</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+  </ul>
+  <button class="nav-cta">Crear mi peluche</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">🐶 +50.000 mascotas immortalizadas</div>
+    <h1>Tu mascota,<br><em>convertida en peluche</em><br>para siempre.</h1>
+    <p>Creamos peluches personalizados hechos a mano que capturan cada detalle de tu perro, gato o cualquier mascota adorada. Un regalo único e irrepetible.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Crear mi peluche →</a>
+      <a href="#como-funciona" class="btn-secondary">¿Cómo funciona?</a>
+    </div>
+    <div class="hero-trust">
+      <div class="stars">★★★★★</div>
+      <div class="trust-text">
+        <strong>4.9 / 5</strong> basado en más de <strong>12.000 reseñas</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <span class="plush-emoji">🧸</span>
+      <div class="hero-card-tag">✨ Hecho a mano</div>
+      <h3>Peluche personalizado</h3>
+      <p>Idéntico a tu mascota</p>
+    </div>
+    <div class="float-badge badge-1">📸 Solo enviás una foto</div>
+    <div class="float-badge badge-2">❤️ Entrega en 3–4 semanas</div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="section" id="como-funciona">
+  <p class="section-label">El proceso</p>
+  <h2 class="section-title">Tan simple como querer<br>a tu mascota</h2>
+  <p class="section-sub">En tres pasos creamos un recuerdo para toda la vida.</p>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-icon">📸</div>
+      <h3>Envianos una foto</h3>
+      <p>Elegí la mejor foto de tu mascota donde se vean bien sus colores, marcas y personalidad. Cuanto más clara, mejor el resultado.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-icon">🎨</div>
+      <h3>Nuestros artesanos crean</h3>
+      <p>Artesanos especializados dan vida a tu mascota a mano, capturando cada detalle único: color, manchas, expresión y tamaño.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-icon">📦</div>
+      <h3>Recibís tu peluche</h3>
+      <p>Tu peluche personalizado llega a tu puerta en una caja especial, listo para abrazar y conservar para siempre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="section products-bg" id="productos">
+  <p class="section-label">Nuestra colección</p>
+  <h2 class="section-title">Elige el producto perfecto</h2>
+  <p class="section-sub">Cada producto está personalizado 100% con la foto de tu mascota.</p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img product-img-1">
+        <span class="product-badge">Más popular</span>
+        🧸
+      </div>
+      <div class="product-info">
+        <div class="product-name">Peluche personalizado</div>
+        <div class="product-desc">Un peluche de 30cm hecho a mano, idéntico a tu mascota con todos sus detalles.</div>
+        <div class="product-footer">
+          <span class="product-price">$8.900</span>
+          <button class="product-btn">Personalizar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img product-img-2">
+        🛏️
+      </div>
+      <div class="product-info">
+        <div class="product-name">Almohada XL</div>
+        <div class="product-desc">Almohada 45×45cm con la cara de tu mascota sublimada en alta calidad.</div>
+        <div class="product-footer">
+          <span class="product-price">$4.500</span>
+          <button class="product-btn">Personalizar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img product-img-3">
+        🖼️
+      </div>
+      <div class="product-info">
+        <div class="product-name">Retrato artístico</div>
+        <div class="product-desc">Tu mascota convertida en obra de arte con distintos estilos: acuarela, pop-art y más.</div>
+        <div class="product-footer">
+          <span class="product-price">$3.200</span>
+          <button class="product-btn">Personalizar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img product-img-4">
+        <span class="product-badge">Nuevo</span>
+        🎁
+      </div>
+      <div class="product-info">
+        <div class="product-name">Kit regalo premium</div>
+        <div class="product-desc">Peluche + almohada + tarjeta personalizada. El regalo perfecto para los amantes de mascotas.</div>
+        <div class="product-footer">
+          <span class="product-price">$14.900</span>
+          <button class="product-btn">Personalizar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="section" id="galeria">
+  <p class="section-label">Galería</p>
+  <h2 class="section-title">Mascotas que ya<br>encontraron su doble</h2>
+  <p class="section-sub">Perros, gatos, conejos, hámsters… ¡cualquier mascota tiene su peluche!</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item gi-1">🐕</div>
+    <div class="gallery-item gi-2">🐈</div>
+    <div class="gallery-item gi-3">🐰</div>
+    <div class="gallery-item gi-4">🐾</div>
+    <div class="gallery-item gi-5">🐱</div>
+    <div class="gallery-item gi-6">🐶</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section products-bg" id="opiniones">
+  <p class="section-label">Testimonios</p>
+  <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+  <p class="section-sub">Más de 50.000 familias ya tienen su peluche personalizado.</p>
+
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Cuando lo vi no lo podía creer. Es idéntico a mi Bobby, hasta tiene la misma mancha en la oreja. Lloré de la emoción. Lo recomiendo a todos mis amigos."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">María G.</div>
+          <div class="testi-sub">Buenos Aires</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Lo pedí como regalo para mi mamá por el cumpleaños de su gata. Fue el mejor regalo que le di en mi vida. Ella lo abraza todos los días."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👦</div>
+        <div>
+          <div class="testi-name">Lucas R.</div>
+          <div class="testi-sub">Córdoba</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"La calidad superó todas mis expectativas. El pelo, los ojos, todo está perfecto. Mis hijos están fascinados con el peluche de nuestra perra."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩‍🦱</div>
+        <div>
+          <div class="testi-name">Valeria M.</div>
+          <div class="testi-sub">Rosario</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER CTA -->
+<div class="banner">
+  <h2>¿Listo para inmortalizar a tu mascota?</h2>
+  <p>Enviá una foto hoy y en 3–4 semanas tenés tu peluche personalizado en casa. Envíos a todo el país.</p>
+  <a href="#productos" class="btn-primary">Empezar ahora →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">🐾 Pet<span>Clones</span></div>
+      <p>Creamos recuerdos únicos de tus mascotas. Peluches personalizados hechos con amor por artesanos especializados.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Productos</h4>
+      <ul>
+        <li><a href="#">Peluches</a></li>
+        <li><a href="#">Almohadas</a></li>
+        <li><a href="#">Retratos</a></li>
+        <li><a href="#">Kits regalo</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Nosotros</a></li>
+        <li><a href="#">Cómo funciona</a></li>
+        <li><a href="#">Galería</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Seguimiento de pedido</a></li>
+        <li><a href="#">Contacto</a></li>
+        <li><a href="#">Devoluciones</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 PetClones. Todos los derechos reservados.</span>
+    <span>Hecho con ❤️ para los amantes de las mascotas</span>
+  </div>
+</footer>
+
+</body>
+</html>
